@@ -1,0 +1,11 @@
+venv_mlops/
+__pycache__/
+*.py[cod]
+
+.venv/
+.env
+logs/
+models/
+data/
+registry/
+reports/
