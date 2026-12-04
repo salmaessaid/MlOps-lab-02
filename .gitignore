@@ -5,7 +5,3 @@ __pycache__/
 .venv/
 .env
 logs/
-models/
-data/
-registry/
-reports/
