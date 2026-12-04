@@ -32,7 +32,7 @@ from uuid import uuid4
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------------------------------------------------------------------
@@ -86,6 +86,13 @@ class PredictRequest(BaseModel):
     plan_type: str
     region: str
     request_id: Optional[str] = None
+
+    @field_validator("plan_type", "region")
+    @classmethod
+    def reject_blank_category(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Ce champ ne peut pas être vide.")
+        return value
 
 
 # ---------------------------------------------------------------------------
