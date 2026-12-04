@@ -26,6 +26,7 @@ import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Optional
+from uuid import uuid4
 
 
 import joblib
@@ -254,7 +255,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": (req.request_id or "").strip() or str(uuid4()),
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
