@@ -28,7 +28,7 @@ Le script d’entraînement écrit les statistiques du candidat dans `registry/t
 
 ### Relancer sous PowerShell
 
-Depuis le dossier `mlops-lab-01`, avec Python 3.14 et Git disponibles, créer deux environnements pour isoler les dépendances du pipeline de celles de DVC.
+Depuis le dossier `mlops-lab-02`, avec Python 3.14 et Git disponibles, créer deux environnements pour isoler les dépendances du pipeline de celles de DVC.
 
 ```powershell
 py -3.14 -m venv venv_mlops

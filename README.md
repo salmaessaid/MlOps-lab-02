@@ -4,7 +4,7 @@ Projet local de prédiction du churn sur des données synthétiques. Le pipeline
 
 ## Installer l’environnement
 
-Depuis le dossier `mlops-lab-01`, avec Python 3.14
+Depuis le dossier `mlops-lab-02`, avec Python 3.14
 
 ```powershell
 python -m venv venv_mlops
