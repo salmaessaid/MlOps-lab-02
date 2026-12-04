@@ -55,3 +55,11 @@ $py = '.\venv_mlops\Scripts\python.exe'
 
 Le retour automatique nécessite une version acceptée antérieure. Pour choisir une version acceptée précise, utilisez `src/rollback.py --target` avec le nom exact du fichier indiqué dans le registre.
 
+
+## Démarrage du service
+
+Depuis la racine du projet et après activation de l’environnement Python,
+installer les dépendances avec `python -m pip install -r requirements.txt`.
+Entraîner, évaluer et enregistrer un modèle avec les scripts du Lab 1 avant
+de lancer `python -m uvicorn src.api:app --host 127.0.0.1 --port 8000`.
+Vérifier ensuite `GET /health` pour confirmer que le modèle est actif.
