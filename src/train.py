@@ -23,7 +23,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from pipeline_utils import (
     CANDIDATE_METADATA_PATH, CANDIDATE_PATH, CAT_COLS, FEATURES,
-    MODELS_DIR, NUM_COLS, ROOT, SPLITS_DIR, TARGET,
+    MODELS_DIR, NUM_COLS, REGISTRY_DIR, ROOT, SPLITS_DIR, TARGET,
     sha256, write_json,
 )
 
@@ -123,6 +123,7 @@ def main(version: str = "v1", seed: int = 42) -> None:
             "train": len(train), "validation": len(validation), "test": len(test),
         },
     }
+    write_json(REGISTRY_DIR / "train_stats.json", stats)
     write_json(CANDIDATE_METADATA_PATH, metadata)
     print(f"[OK] Candidat entraîné : {CANDIDATE_PATH}")
     print(f"[VALIDATION] threshold={threshold:.2f}, F1={validation_f1:.4f}")

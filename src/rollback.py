@@ -102,13 +102,12 @@ def main(target: str | None = None) -> None:
             NUM_COLS, scaler.mean_, scaler.var_, scaler.scale_,
         )
     }
-    entry = {**selected, "threshold": threshold}
+    entry = {**selected, "threshold": threshold, "train_stats": stats}
 
 
     # All validation above finishes before any current-model file is changed.
     shutil.copyfile(path, MODELS_DIR / "model.joblib")
     write_json(REGISTRY_DIR / "current_model.json", entry)
-    write_json(REGISTRY_DIR / "train_stats.json", stats)
     CURRENT_MODEL_PATH.write_text(name, encoding="utf-8")
 
 

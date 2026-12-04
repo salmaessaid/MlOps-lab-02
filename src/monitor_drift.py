@@ -7,7 +7,7 @@ Script de détection simple de data drift sur les features d’entrée.
 
 Ce script :
 1. Charge les statistiques d'entraînement (moyenne / écart-type) depuis
-   `registry/train_stats.json` (published by `register.py`) ;
+   `registry/current_model.json` (published by `register.py`) ;
 2. Charge les requêtes de prédiction récentes depuis `logs/predictions.log`
    (une prédiction par ligne au format JSON) ;
 3. Compare la moyenne des features observées en production aux moyennes
@@ -42,7 +42,7 @@ MONITORING_TOKEN: str | None = os.getenv("MONITORING_TOKEN")
 
 
 ROOT: Final[Path] = Path(__file__).resolve().parents[1]
-TRAIN_STATS_PATH: Final[Path] = ROOT / "registry" / "train_stats.json"
+CURRENT_MODEL_METADATA_PATH: Final[Path] = ROOT / "registry" / "current_model.json"
 LOG_PATH: Final[Path] = ROOT / "logs" / "predictions.log"
 
 
@@ -73,12 +73,12 @@ def main(last_n: int = 200, z_threshold: float = 3.0) -> None:
         Défaut : 200.
     z_threshold : float, optionnel
         Seuil à partir duquel on considère qu'il y a drift sur une feature.
-        Défaut : 2.5.
+        Défaut : 3.0.
     """
     # Vérification de l'existence des fichiers nécessaires
-    if not TRAIN_STATS_PATH.exists():
+    if not CURRENT_MODEL_METADATA_PATH.exists():
         raise FileNotFoundError(
-            "train_stats.json introuvable. "
+            "current_model.json introuvable. "
             "Activez un modele avec register.py."
         )
 
@@ -89,7 +89,8 @@ def main(last_n: int = 200, z_threshold: float = 3.0) -> None:
 
 
     # Chargement des stats d'entraînement (moyennes, std par feature)
-    stats = json.loads(TRAIN_STATS_PATH.read_text(encoding="utf-8"))
+    metadata = json.loads(CURRENT_MODEL_METADATA_PATH.read_text(encoding="utf-8"))
+    stats = metadata["train_stats"]
 
 
     # Chargement des lignes de log (une prédiction par ligne JSON)
