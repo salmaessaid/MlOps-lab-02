@@ -158,6 +158,7 @@ def generate_churn_dataset(n: int, seed: int = 42) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 
 
+# The default seed makes the synthetic dataset repeatable.
 def main(n: int = 1200, seed: int = 42) -> None:
     """
     Point d'entrée pour générer et sauvegarder le dataset sur disque.
