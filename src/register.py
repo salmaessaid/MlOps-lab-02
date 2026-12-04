@@ -68,7 +68,6 @@ def main(gate_f1: float = 0.70) -> bool:
     if passed:
         shutil.copyfile(model_path, MODELS_DIR / "model.joblib")
         write_json(REGISTRY_DIR / "current_model.json", entry)
-        write_json(REGISTRY_DIR / "train_stats.json", metadata["train_stats"])
         (REGISTRY_DIR / "current_model.txt").write_text(filename, encoding="utf-8")
         print(f"[REGISTER] Modèle accepté et activé dans le registre local : {filename}")
     else:
